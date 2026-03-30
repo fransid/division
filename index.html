@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercice interactif de division CM2</title>
+  <style>
+    :root {
+      --bg: #0b1f4d;
+      --panel: rgba(255,255,255,0.1);
+      --panel-strong: rgba(255,255,255,0.16);
+      --text: #f4f7ff;
+      --muted: #c9d7ff;
+      --accent1: #ffb703;
+      --accent2: #00d4ff;
+      --accent3: #ff5fa2;
+      --good: #2ecc71;
+      --bad: #ff6b6b;
+      --shadow: 0 14px 38px rgba(0,0,0,0.28);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,212,255,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(255,183,3,0.14), transparent 22%),
+        linear-gradient(135deg, #081735, #0b1f4d 35%, #123277 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.13), rgba(255,255,255,0.06));
+      border: 2px solid rgba(255,255,255,0.18);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: auto -70px -70px auto;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,95,162,0.35), transparent 65%);
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .logo-box {
+      background: white;
+      padding: 10px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .logo-box img {
+      width: 110px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 3.4vw, 3rem);
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--accent1);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .intro {
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .pill {
+      background: linear-gradient(135deg, rgba(0,212,255,0.25), rgba(255,183,3,0.25));
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.07));
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent3), #ff8a00);
+      color: white;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .question {
+      font-size: 1.23rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .help {
+      color: #dbe6ff;
+      line-height: 1.55;
+      min-height: 54px;
+      font-size: 0.98rem;
+    }
+
+    .answer-wrap {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    input[type="number"] {
+      flex: 1 1 150px;
+      min-width: 120px;
+      border: 2px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.96);
+      color: #0b1f4d;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      outline: none;
+      transition: 0.25s ease;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--accent2);
+      box-shadow: 0 0 0 4px rgba(0,212,255,0.18);
+    }
+
+    .btn-check {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #0b1f4d;
+      background: linear-gradient(135deg, #ffd166, #ffb703);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 18px rgba(255,183,3,0.25);
+    }
+
+    .btn-check:hover, .action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      min-height: 28px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.2px;
+    }
+
+    .feedback.good { color: var(--good); }
+    .feedback.bad { color: #ffd3d3; }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      justify-content: center;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .score-btn { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+    .corrige-btn { background: linear-gradient(135deg, #ff5fa2, #ff8a00); }
+    .reset-btn { background: linear-gradient(135deg, #6dd5ed, #2193b0); }
+
+    .panel {
+      margin-top: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.07));
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      margin-top: 0;
+      color: #fff;
+    }
+
+    .score-box {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff5c2;
+    }
+
+    .correction-item {
+      margin-bottom: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.08);
+      border-left: 6px solid var(--accent1);
+    }
+
+    .correction-item strong {
+      color: #ffffff;
+    }
+
+    .explanation {
+      color: #e8efff;
+      line-height: 1.65;
+      margin-top: 8px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 22px;
+      color: #d1ddff;
+      font-size: 0.95rem;
+    }
+
+    .correct-input {
+      border-color: var(--good) !important;
+      background: #effff5 !important;
+      color: #117a37 !important;
+    }
+
+    .wrong-input {
+      border-color: var(--bad) !important;
+      background: #fff3f3 !important;
+      color: #8a1f1f !important;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 14px; }
+      .hero, .card, .panel { padding: 16px; }
+      .brand { align-items: flex-start; }
+      .logo-box img { width: 90px; }
+      .answer-wrap { flex-direction: column; align-items: stretch; }
+      .btn-check, input[type="number"] { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="brand">
+        <div class="logo-box">
+          <img src="data:image/jpeg;base64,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" alt="Logo Fransid" />
+        </div>
+        <div>
+          <h1>Exercice de Sid KHALIFA</h1>
+          <div class="subtitle">6 problèmes de calcul sur la division – Niveau CM2</div>
+        </div>
+      </div>
+      <div class="intro">
+        Lis bien chaque situation, calcule la division, puis écris seulement la réponse. La bonne réponse n'apparaît pas avant l'élève. Quand une réponse est correcte, elle passe au vert. Utilise ensuite les boutons <strong>Score</strong> et <strong>Corrigé</strong> pour vérifier ton travail et lire les explications détaillées.
+      </div>
+      <div class="pill-row">
+        <div class="pill">🎯 Objectif : maîtriser la division</div>
+        <div class="pill">🧠 6 problèmes variés</div>
+        <div class="pill">🌈 Interface colorée et interactive</div>
+      </div>
+    </section>
+
+    <section class="grid" id="exerciseGrid"></section>
+
+    <div class="actions">
+      <button class="action-btn score-btn" onclick="showScore()">📊 Score</button>
+      <button class="action-btn corrige-btn" onclick="showCorrections()">📝 Corrigé détaillé</button>
+      <button class="action-btn reset-btn" onclick="resetExercise()">🔄 Recommencer</button>
+    </div>
+
+    <section class="panel" id="scorePanel" style="display:none;">
+      <h2>Ton score</h2>
+      <div class="score-box" id="scoreBox"></div>
+    </section>
+
+    <section class="panel" id="correctionPanel" style="display:none;">
+      <h2>Corrigé avec explications détaillées</h2>
+      <div id="correctionContent"></div>
+    </section>
+
+    <div class="footer-note">Bravo pour tes efforts ! Prends ton temps, pose les divisions au brouillon si besoin, puis vérifie avec le corrigé.</div>
+  </div>
+
+  <script>
+    const problems = [
+      {
+        id: 1,
+        badge: 'Problème 1',
+        question: '84 ÷ 7 = ?',
+        clue: 'On partage 84 billes dans 7 boîtes identiques.',
+        answer: 12,
+        explanation: '84 ÷ 7 = 12, car 7 × 12 = 84. Pour vérifier, on multiplie le quotient par le diviseur : 12 × 7 = 84.'
+      },
+      {
+        id: 2,
+        badge: 'Problème 2',
+        question: '96 ÷ 8 = ?',
+        clue: '96 élèves sont répartis en 8 groupes égaux.',
+        answer: 12,
+        explanation: '96 ÷ 8 = 12, car 8 × 12 = 96. Chaque groupe contient donc 12 élèves.'
+      },
+      {
+        id: 3,
+        badge: 'Problème 3',
+        question: '144 ÷ 12 = ?',
+        clue: '144 autocollants sont distribués à 12 enfants de manière égale.',
+        answer: 12,
+        explanation: '144 ÷ 12 = 12, car 12 × 12 = 144. Chacun reçoit donc 12 autocollants.'
+      },
+      {
+        id: 4,
+        badge: 'Problème 4',
+        question: '175 ÷ 5 = ?',
+        clue: 'On partage 175 bonbons dans 5 sachets identiques.',
+        answer: 35,
+        explanation: '175 ÷ 5 = 35, car 5 × 35 = 175. Chaque sachet contient 35 bonbons.'
+      },
+      {
+        id: 5,
+        badge: 'Problème 5',
+        question: '216 ÷ 9 = ?',
+        clue: '216 cartes sont rangées dans 9 paquets identiques.',
+        answer: 24,
+        explanation: '216 ÷ 9 = 24, car 9 × 24 = 216. On peut aussi remarquer que 9 × 20 = 180 et 9 × 4 = 36, donc 180 + 36 = 216.'
+      },
+      {
+        id: 6,
+        badge: 'Problème 6',
+        question: '325 ÷ 25 = ?',
+        clue: '325 € sont partagés en 25 parts égales.',
+        answer: 13,
+        explanation: '325 ÷ 25 = 13, car 25 × 13 = 325. En détail : 25 × 10 = 250 et 25 × 3 = 75, donc 250 + 75 = 325.'
+      }
+    ];
+
+    const grid = document.getElementById('exerciseGrid');
+
+    function renderProblems() {
+      grid.innerHTML = '';
+      problems.forEach(problem => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="badge">${problem.badge}</div>
+          <div class="question">${problem.question}</div>
+          <div class="help">${problem.clue}</div>
+          <div class="answer-wrap">
+            <input type="number" id="answer-${problem.id}" placeholder="Écris ta réponse" />
+            <button class="btn-check" onclick="checkAnswer(${problem.id})">Vérifier</button>
+          </div>
+          <div class="feedback" id="feedback-${problem.id}"></div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function getInput(id) {
+      return document.getElementById(`answer-${id}`);
+    }
+
+    function getFeedback(id) {
+      return document.getElementById(`feedback-${id}`);
+    }
+
+    function checkAnswer(id) {
+      const problem = problems.find(p => p.id === id);
+      const input = getInput(id);
+      const feedback = getFeedback(id);
+      const value = input.value.trim();
+
+      input.classList.remove('correct-input', 'wrong-input');
+      feedback.classList.remove('good', 'bad');
+
+      if (value === '') {
+        feedback.textContent = '⚠️ Écris une réponse avant de vérifier.';
+        feedback.classList.add('bad');
+        return;
+      }
+
+      if (Number(value) === problem.answer) {
+        feedback.textContent = '✅ Bravo, ta réponse est correcte !';
+        feedback.classList.add('good');
+        input.classList.add('correct-input');
+      } else {
+        feedback.textContent = '❌ Ce n\'est pas encore ça. Essaie à nouveau sans regarder le corrigé.';
+        feedback.classList.add('bad');
+        input.classList.add('wrong-input');
+      }
+    }
+
+    function showScore() {
+      let score = 0;
+      problems.forEach(problem => {
+        const input = getInput(problem.id);
+        if (Number(input.value) === problem.answer) {
+          score++;
+          input.classList.add('correct-input');
+        }
+      });
+
+      const scorePanel = document.getElementById('scorePanel');
+      const scoreBox = document.getElementById('scoreBox');
+      scorePanel.style.display = 'block';
+
+      let message = `Tu as ${score} bonne(s) réponse(s) sur ${problems.length}.`;
+      if (score === problems.length) {
+        message += ' 🌟 Excellent travail, tu maîtrises très bien la division !';
+      } else if (score >= 4) {
+        message += ' 👍 Très bien, encore un petit effort pour faire un sans-faute.';
+      } else {
+        message += ' 💪 Continue, tu progresses ! Relis les divisions puis réessaie.';
+      }
+      scoreBox.textContent = message;
+      scorePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showCorrections() {
+      const panel = document.getElementById('correctionPanel');
+      const content = document.getElementById('correctionContent');
+      content.innerHTML = '';
+
+      problems.forEach(problem => {
+        const block = document.createElement('div');
+        block.className = 'correction-item';
+        block.innerHTML = `
+          <strong>${problem.badge} — ${problem.question}</strong>
+          <div class="explanation"><strong>Réponse :</strong> ${problem.answer}<br><strong>Explication :</strong> ${problem.explanation}</div>
+        `;
+        content.appendChild(block);
+      });
+
+      panel.style.display = 'block';
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetExercise() {
+      problems.forEach(problem => {
+        const input = getInput(problem.id);
+        const feedback = getFeedback(problem.id);
+        input.value = '';
+        input.classList.remove('correct-input', 'wrong-input');
+        feedback.textContent = '';
+        feedback.classList.remove('good', 'bad');
+      });
+      document.getElementById('scorePanel').style.display = 'none';
+      document.getElementById('correctionPanel').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderProblems();
+  </script>
+</body>
+</html>
